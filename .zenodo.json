@@ -1,0 +1,53 @@
+{
+  "title": "Uniform Upper Bound c_t < 0.76962364 · 2^(1 - choose(t, 2)) for the Ramsey Multiplicity of Cliques (t >= 6) in Lean 4",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib proving unconditionally that the two-colour Ramsey multiplicity constant c_t of K_t (certified to exist as the limit of minimum monochromatic t-clique densities in K_N) satisfies c_t < 0.76962364 * (2 / 2^choose(t, 2)) for all t >= 6, together with the full-space bound c_t < 0.776365 * (2 / 2^choose(t, 2)) for all t >= 6, the large-clique bound c_t < 0.760438372 * (2 / 2^choose(t, 2)) for all t >= 64, exact characterization of the construction peak at t = 12, an infinite family of quantitative gains for t >= 10 with t mod 8 in {2, 3, 4}, and definition-fidelity certifications. Adapts quadratic-form colouring constructions of Thomason (1989), Jagger-Stovicek-Thomason (1996), and Even-Zohar-Linial (2015). Scope boundary: uniform upper bound across all t >= 6; sharper individual bounds exist for fixed small cliques (such as K_5 and K_6), and exact values of c_t for t >= 4 remain open. Verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext, Classical.choice, Quot.sound).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Ramsey multiplicity",
+    "extremal graph theory",
+    "Ramsey theory",
+    "cliques",
+    "combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1112/jlms/s2-39.2.246",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF01300130",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s00373-014-1475-4",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1080/00029890.1959.11989408",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s10208-024-09675-6",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2612.16697",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}

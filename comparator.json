@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RamseyMultiplicity.monoCount_const",
+    "RamseyMultiplicity.minimum_three_five",
+    "RamseyMultiplicity.multiplicity_two",
+    "RamseyMultiplicity.minimum_attained",
+    "RamseyMultiplicity.minDensity_mono",
+    "RamseyMultiplicity.minDensity_le_one",
+    "RamseyMultiplicity.tendsto_minDensity",
+    "RamseyMultiplicity.multiplicity_uniform_neighbourhood",
+    "RamseyMultiplicity.multiplicity_uniform",
+    "RamseyMultiplicity.multiplicity_large",
+    "RamseyMultiplicity.multiplicity_le_ratio",
+    "RamseyMultiplicity.multiplicity_le_neighbourhood",
+    "RamseyMultiplicity.multiplicity_le_combined",
+    "RamseyMultiplicity.ratio_le_peak",
+    "RamseyMultiplicity.ratio_peak",
+    "RamseyMultiplicity.combined_peak",
+    "RamseyMultiplicity.combined_lt_peak",
+    "RamseyMultiplicity.neighbourhood_gain"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

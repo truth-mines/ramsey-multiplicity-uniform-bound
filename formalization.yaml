@@ -1,0 +1,277 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Uniform Upper Bound c_t < 0.76962364 · 2^(1 - choose(t, 2)) for the Ramsey Multiplicity of Cliques (t ≥ 6)"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving unconditionally that the two-colour
+    Ramsey multiplicity constant c_t = multiplicity t of the complete graph K_t (certified by
+    tendsto_minDensity to equal the limit as N → ∞ of the minimum proportion of monochromatic
+    t-cliques in two-colourings of K_N) satisfies c_t < 0.76962364 · (2 / 2 ^ (t.choose 2)) for
+    every t ≥ 6, where 2 / 2 ^ (t.choose 2) = 2 ^ (1 - choose(t, 2)) is the independent
+    fair-colouring benchmark. The compared Challenge.lean interface also proves the full-space
+    uniform bound c_t < 0.776365 · (2 / 2 ^ (t.choose 2)) for all t ≥ 6, the large-clique uniform
+    bound c_t < 0.760438372 · (2 / 2 ^ (t.choose 2)) for all t ≥ 64, exact characterization of the
+    construction peak at t = 12 for both explicit rational sequences (ratio and combinedRatio), an
+    infinite family of quantitative gains for all t ≥ 10 with t % 8 ∈ {2, 3, 4}, and
+    definition-fidelity certifications (monoCount_const, minimum_three_five, multiplicity_two). The
+    formalization adapts binary quadratic-form edge-colouring constructions of Thomason (1989),
+    Jagger–Šťovíček–Thomason (1996), and Even-Zohar–Linial (2015), deriving and machine-checking
+    all uniform estimates unconditionally in Lean 4 without external assumptions. Companion modules
+    in RamseyMultiplicity/ (outside comparator.json) also formalize whole-space quadratic
+    optimality, blow-up limits, asymptotic limit enclosures, rigidity, and separation results.
+    Scope boundary: these are uniform upper bounds across all t ≥ 6 (and t ≥ 64); sharper
+    individual bounds exist for fixed small cliques (such as K_5 and K_6), and exact values of c_t
+    for t ≥ 4 (as well as whether c_t / p_t → 0) remain open and outside scope. All 18 compared
+    theorems in Solution.lean match Challenge.lean in Lean 4.35.0 with zero sorry outside
+    Challenge.lean, zero native_decide, and only the three standard Lean axioms (propext,
+    Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CO
+  msc2020:
+    - "05C35"
+    - "05D10"
+sources:
+  - title: "A Disproof of a Conjecture of Erdős in Ramsey Theory"
+    type: paper
+    id: "doi:10.1112/jlms/s2-39.2.246"
+    location: "Journal of the London Mathematical Society s2-39(2) (1989), 246-255"
+    authors:
+      - Andrew Thomason
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Introduced finite-field quadratic-form two-colourings to disprove Erdős's Ramsey multiplicity
+      conjecture for all t ≥ 4. This Lean 4 development adapts binary quadratic-form colourings to
+      derive and machine-check uniform upper bounds for all t ≥ 6.
+  - title: "Multiplicities of subgraphs"
+    type: paper
+    id: "doi:10.1007/BF01300130"
+    location: "Combinatorica 16(1) (1996), 123-141"
+    authors:
+      - Chris Jagger
+      - Pavel Šťovíček
+      - Andrew Thomason
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Established general subgraph multiplicity upper bounds, including the general clique factor
+      0.835 reported in subsequent literature. This development adapts quadratic-form colouring
+      constructions to prove the tighter uniform factors 0.776365 (full-space) and 0.76962364
+      (combined with punctured neighbourhoods) for all t ≥ 6, and 0.760438372 for all t ≥ 64.
+  - title: "A Note on the Inducibility of 4-Vertex Graphs"
+    type: paper
+    id: "doi:10.1007/s00373-014-1475-4"
+    location: "Graphs and Combinatorics 31(5) (2015), 1367-1380; arXiv:1312.1205, Section 4"
+    authors:
+      - Chaim Even-Zohar
+      - Nati Linial
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Described the binary quadratic tensor family K_4 ⊗ M_4^(⊗ k) and its t = 6 instance. This
+      formalization adapts that quadratic tensor family for a uniform analysis across all clique
+      sizes t ≥ 6, combined with a punctured-neighbourhood sampling construction.
+  - title: "On Sets of Acquaintances and Strangers at any Party"
+    type: paper
+    id: "doi:10.1080/00029890.1959.11989408"
+    location: "The American Mathematical Monthly 66(9) (1959), 778-783"
+    authors:
+      - A. W. Goodman
+    relationship: background
+    note: >-
+      Established c_3 = 1/4 for triangles, motivating Erdős's 1962 Ramsey multiplicity conjecture
+      for larger cliques.
+  - title: "New Ramsey Multiplicity Bounds and Search Heuristics"
+    type: paper
+    id: "doi:10.1007/s10208-024-09675-6"
+    location: "Foundations of Computational Mathematics 25(5) (2025), 1777-1814"
+    authors:
+      - Olaf Parczyk
+      - Sebastian Pokutta
+      - Christoph Spiegel
+      - Tibor Szabó
+    relationship: background
+    note: >-
+      Improved individual upper bounds for small cliques (such as K_4, K_5, K_6) and cites the
+      Jagger–Šťovíček–Thomason general factor 0.835 for t ≥ 7 in its concluding remarks.
+  - title: "Improved Constructions for Ramsey Multiplicities"
+    type: paper
+    id: "arXiv:2612.16697"
+    location: "arXiv:2612.16697 (2026), Introduction and Section 2.1"
+    authors:
+      - Chaim Even-Zohar
+      - Noam Feinstein
+    relationship: background
+    note: >-
+      Reports sharper individual small-clique bounds (c_4 < 0.030139, c_5 < 0.001652), cites
+      Jagger–Šťovíček–Thomason's general factor 0.835 for t ≥ 6 in Section 2.1, and discusses
+      Rödl's question on whether c_t / p_t → 0 as t → ∞.
+related_formalizations:
+  - id: "PALOMAR-2026-12-12-000072"
+    relationship: other
+    note: >-
+      Machine-checked individual upper bound c_6 ≤ 0.7406877629353 · 2^(-14) for K_6; our
+      formalization complements fixed-clique bounds with a uniform upper bound valid for all t ≥ 6.
+  - id: "PALOMAR-2026-12-13-000038"
+    relationship: other
+    note: >-
+      Machine-checked individual upper bound for K_5 (c_5 < 0.001648779435); distinct scope from
+      our uniform bound over all t ≥ 6.
+  - id: "PALOMAR-2026-12-02-000004"
+    relationship: other
+    note: >-
+      Machine-checked individual upper bound c_6 ≤ 0.7406877630 · 2^(-14) for K_6; distinct scope
+      from our uniform bound over all t ≥ 6.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all 18 compared theorems in Challenge.lean
+    using only the three standard Lean axioms (propext, Classical.choice, Quot.sound), zero
+    native_decide, and zero sorries outside Challenge.lean. Companion modules in
+    RamseyMultiplicity/ (OptimalBias, QuadraticLower, QuadraticOptimum, QuadraticBlowup,
+    QuadraticLimit, QuadraticRigidity, QuadraticSeparation) are also compiled sorry-free in
+    Solution.lean but are outside comparator.json. Out of scope: sharper individual bounds for
+    specific small cliques (such as K_5 and K_6), exact values of c_t for t ≥ 4, and Rödl's
+    asymptotic decay question c_t / p_t → 0.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
+        stages: (1) mathematical analysis and the complete Lean 4.35.0 formalization of the 20
+        RamseyMultiplicity modules in the source workspace (completed 2026-12-12 to 2026-12-13;
+        per-commit model identifiers were not logged in git metadata); and (2) an Antigravity agent
+        session on 2026-12-14 carrying out the standalone Palomar Comparator packaging, separating
+        the proof-free Challenge.lean interface with definition-fidelity sanity theorems
+        (monoCount_const, minimum_three_five, multiplicity_two), verifying all citations and
+        Palomar Registry references live, and running the deterministic hygiene audit and remote
+        Lean/Comparator verification.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify only the formal Lean
+    proofs, checking that all 18 theorem declarations in Solution.lean match the types in
+    Challenge.lean using only the permitted standard axioms. Literature comparisons and prior-art
+    searches are not verified by Lean's kernel.
+fidelity:
+  divergences: >-
+    Four modeling, interface, and scope details deserve explicit disclosure:
+    (1) Totalized finite-order density at N < t: minDensity t N = (minimum t N : ℝ) / N.choose t
+    evaluates to 0 / 0 = 0 for N < t. This totalization preserves monotonicity (minDensity_mono)
+    and has zero effect on the asymptotic limit Tendsto (minDensity t) atTop (𝓝 (multiplicity t))
+    or the supremum multiplicity t = ⨆ N, minDensity t N.
+    (2) Symmetric function representation of undirected colourings: Colouring N models red/blue
+    edge colourings of K_N as symmetric functions E : Fin N → Fin N → Bool (∀ i j, E i j = E j i).
+    Diagonal entries E i i are ignored by Monochromatic (which quantifies over i ≠ j).
+    (3) Benchmark form and independence of headline statements: for t ≥ 2, the expression
+    2 / 2 ^ (t.choose 2) equals 2 ^ (1 - choose(t, 2)). All 10 theorems in the first two sections
+    of Challenge.lean—including the three headline uniform bounds
+    (multiplicity_uniform_neighbourhood, multiplicity_uniform, multiplicity_large), limit
+    existence (tendsto_minDensity), and definition-fidelity checks (monoCount_const,
+    minimum_three_five, multiplicity_two)—are stated purely in terms of the six standard
+    combinatorial definitions (Monochromatic, monoCount, Colouring, minimum, minDensity,
+    multiplicity) and do not depend on the explicit rational construction definitions (d, red,
+    pairs, blue, ratio, puncturedRed, neighbourhoodMass, neighbourhoodRatio, combinedRatio) used
+    only in the eight construction-bridge, peak, and gain theorems.
+    (4) Scope boundary: the headline results establish uniform upper bounds valid for all t ≥ 6
+    (and t ≥ 64). Stronger individual bounds are known for fixed small cliques (such as K_5 and
+    K_6), and determining exact values of c_t for t ≥ 4 or whether c_t / p_t → 0 remains open and
+    out of scope.
+review:
+  status: unreviewed
+  reviewers:
+    - "Mechanical Lean 4.35.0 kernel build, axiom check, zero-_private Challenge check, and Palomar Comparator verification (--paranoid and renamed-module) on the formal proofs"
+    - "Live Crossref DOI, DataCite arXiv, and Palomar Registry lookups, plus deterministic repository audit (not kernel-verified)"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. Mechanical verification checks only the
+    Lean proofs of the 18 compared declarations against Challenge.lean; literature comparisons and
+    prior-art checks against Crossref, DataCite, and the live Palomar Registry (which list
+    individual K_5 and K_6 bounds in PALOMAR-2026-12-13-000038, PALOMAR-2026-12-12-000072, and
+    PALOMAR-2026-12-02-000004, and no prior uniform t ≥ 6 bound) are not kernel-verified and are
+    subject to coverage limits outside the searched venues.
+alignment:
+  namespace: RamseyMultiplicity
+  statements:
+    - source: "Definition fidelity: constant two-colouring of K_N makes all N.choose t subsets of size t monochromatic"
+      lean: "RamseyMultiplicity.monoCount_const"
+      module: Challenge
+      status: proved
+    - source: "Definition fidelity: 5-cycle colouring of K_5 has no monochromatic triangle (minimum 3 5 = 0)"
+      lean: "RamseyMultiplicity.minimum_three_five"
+      module: Challenge
+      status: proved
+    - source: "Definition fidelity: exact normalization on K_2 (multiplicity 2 = 1)"
+      lean: "RamseyMultiplicity.multiplicity_two"
+      module: Challenge
+      status: proved
+    - source: "Attainment of minimum monochromatic t-clique count by a symmetric two-colouring of K_N"
+      lean: "RamseyMultiplicity.minimum_attained"
+      module: Challenge
+      status: proved
+    - source: "Monotonicity of minimum monochromatic t-clique density minDensity t N in N"
+      lean: "RamseyMultiplicity.minDensity_mono"
+      module: Challenge
+      status: proved
+    - source: "Upper bound minDensity t N ≤ 1 for all t and N"
+      lean: "RamseyMultiplicity.minDensity_le_one"
+      module: Challenge
+      status: proved
+    - source: "Existence of the Ramsey multiplicity limit: minDensity t N → multiplicity t as N → ∞"
+      lean: "RamseyMultiplicity.tendsto_minDensity"
+      module: Challenge
+      status: proved
+    - source: "Uniform upper bound c_t < 0.76962364 · (2 / 2 ^ choose(t, 2)) for all t ≥ 6"
+      lean: "RamseyMultiplicity.multiplicity_uniform_neighbourhood"
+      module: Challenge
+      status: proved
+    - source: "Full-space uniform upper bound c_t < 0.776365 · (2 / 2 ^ choose(t, 2)) for all t ≥ 6"
+      lean: "RamseyMultiplicity.multiplicity_uniform"
+      module: Challenge
+      status: proved
+    - source: "Large-clique uniform upper bound c_t < 0.760438372 · (2 / 2 ^ choose(t, 2)) for all t ≥ 64"
+      lean: "RamseyMultiplicity.multiplicity_large"
+      module: Challenge
+      status: proved
+    - source: "Full-space construction bridge: multiplicity (n + 1) ≤ ratio n · (2 / 2 ^ choose(n + 1, 2)) for n ≥ 1"
+      lean: "RamseyMultiplicity.multiplicity_le_ratio"
+      module: Challenge
+      status: proved
+    - source: "Punctured-neighbourhood construction bridge: multiplicity t ≤ neighbourhoodRatio t k · (2 / 2 ^ choose(t, 2)) for t, k ≥ 2"
+      lean: "RamseyMultiplicity.multiplicity_le_neighbourhood"
+      module: Challenge
+      status: proved
+    - source: "Combined construction bridge: multiplicity t ≤ combinedRatio t · (2 / 2 ^ choose(t, 2)) for t ≥ 2"
+      lean: "RamseyMultiplicity.multiplicity_le_combined"
+      module: Challenge
+      status: proved
+    - source: "Full-space peak location: ratio n ≤ ratio 11 for all n ≥ 5 (t ≥ 6)"
+      lean: "RamseyMultiplicity.ratio_le_peak"
+      module: Challenge
+      status: proved
+    - source: "Exact rational value of the full-space peak factor ratio 11 (t = 12)"
+      lean: "RamseyMultiplicity.ratio_peak"
+      module: Challenge
+      status: proved
+    - source: "Combined peak bounds at t = 12: combinedRatio 12 = neighbourhoodRatio 12 12 ∈ (0.769, 0.76962364)"
+      lean: "RamseyMultiplicity.combined_peak"
+      module: Challenge
+      status: proved
+    - source: "Uniqueness of the combined peak at t = 12: combinedRatio t < combinedRatio 12 for all t ≥ 6, t ≠ 12"
+      lean: "RamseyMultiplicity.combined_lt_peak"
+      module: Challenge
+      status: proved
+    - source: "Infinite family of quantitative gains: neighbourhoodRatio t t + d (t / 2) / 3 < ratio (t - 1) for t ≥ 10, t % 8 ∈ {2, 3, 4}"
+      lean: "RamseyMultiplicity.neighbourhood_gain"
+      module: Challenge
+      status: proved
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."
